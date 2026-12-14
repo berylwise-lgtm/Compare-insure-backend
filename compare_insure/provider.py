@@ -1,3 +1,6 @@
+from .policy import InsurancePolicy
+
+
 class InsuranceProvider:
 
     def __init__(self, name, contact_email):
@@ -18,6 +21,9 @@ class InsuranceProvider:
         return self.__policies.copy()
 
     def add_policy(self, policy):
+        if not isinstance(policy, InsurancePolicy):
+            raise TypeError("Only InsurancePolicy objects can be added.")
+
         self.__policies.append(policy)
 
     def __str__(self):
