@@ -22,3 +22,13 @@ class InsurancePolicy:
         return self.__coverage
     def __str__(self):
         return f"{self.__name} - Ksh {self.__premium:,.2f}"
+class MotorPolicy(InsurancePolicy):
+
+    def __init__(self, name, premium, coverage, vehicle_type):
+        super().__init__(name, "Motor", premium, coverage)
+        self.__vehicle_type = vehicle_type
+
+    @property
+    def vehicle_type(self):
+        return self.__vehicle_type
+
