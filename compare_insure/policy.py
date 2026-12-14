@@ -50,3 +50,12 @@ class LifePolicy(InsurancePolicy):
     @property
     def beneficiary(self):
         return self.__beneficiary
+class HomePolicy(InsurancePolicy):
+
+    def __init__(self, name, premium, coverage, property_type):
+        super().__init__(name, "Home", premium, coverage)
+        self.__property_type = property_type
+
+    @property
+    def property_type(self):
+        return self.__property_type
