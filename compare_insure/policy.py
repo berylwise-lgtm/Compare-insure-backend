@@ -20,3 +20,5 @@ class InsurancePolicy:
     @property
     def coverage(self):
         return self.__coverage
+    def __str__(self):
+        return f"{self.__name} - Ksh {self.__premium:,.2f}"
