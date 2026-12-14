@@ -41,3 +41,12 @@ class HealthPolicy(InsurancePolicy):
     @property
     def hospital_limit(self):
         return self.__hospital_limit
+class LifePolicy(InsurancePolicy):
+
+    def __init__(self, name, premium, coverage, beneficiary):
+        super().__init__(name, "Life", premium, coverage)
+        self.__beneficiary = beneficiary
+
+    @property
+    def beneficiary(self):
+        return self.__beneficiary
