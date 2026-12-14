@@ -1,10 +1,22 @@
+
 class InsurancePolicy:
 
     def __init__(self, name, policy_type, premium, coverage):
-        self.__name = name
+
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Policy name cannot be empty.")
+
+        if not isinstance(premium, (int, float)) or isinstance(premium, bool) or premium <= 0:
+            raise ValueError("Premium must be a positive number.")
+
+        if not isinstance(coverage, str) or not coverage.strip():
+            raise ValueError("Coverage cannot be empty.")
+
+        self.__name = name.strip()
         self.__policy_type = policy_type
         self.__premium = premium
-        self.__coverage = coverage
+        self.__coverage = coverage.strip()
+
     @property
     def name(self):
         return self.__name
@@ -20,8 +32,10 @@ class InsurancePolicy:
     @property
     def coverage(self):
         return self.__coverage
+
     def __str__(self):
         return f"{self.__name} - Ksh {self.__premium:,.2f}"
+
 class MotorPolicy(InsurancePolicy):
 
     def __init__(self, name, premium, coverage, vehicle_type):
