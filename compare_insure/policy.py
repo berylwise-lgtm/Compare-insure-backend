@@ -32,3 +32,12 @@ class MotorPolicy(InsurancePolicy):
     def vehicle_type(self):
         return self.__vehicle_type
 
+class HealthPolicy(InsurancePolicy):
+
+    def __init__(self, name, premium, coverage, hospital_limit):
+        super().__init__(name, "Health", premium, coverage)
+        self.__hospital_limit = hospital_limit
+
+    @property
+    def hospital_limit(self):
+        return self.__hospital_limit
