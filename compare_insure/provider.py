@@ -4,8 +4,15 @@ from .policy import InsurancePolicy
 class InsuranceProvider:
 
     def __init__(self, name, contact_email):
-        self.__name = name
-        self.__contact_email = contact_email
+
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Provider name cannot be empty.")
+
+        if not isinstance(contact_email, str) or "@" not in contact_email:
+            raise ValueError("Please provide a valid email address.")
+
+        self.__name = name.strip()
+        self.__contact_email = contact_email.strip()
         self.__policies = []
 
     @property
