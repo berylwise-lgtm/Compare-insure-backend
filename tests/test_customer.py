@@ -1,6 +1,6 @@
 from compare_insure.customer import Customer
 from compare_insure.policy import InsurancePolicy
-
+import pytest
 
 def test_customers_can_share_policies():
 
@@ -26,3 +26,12 @@ def test_customers_can_share_policies():
 
     assert beryl.selected_policies[0] is john.selected_policies[0]
     assert beryl.selected_policies[1] is john.selected_policies[1]
+
+def test_customer_rejects_empty_name():
+
+        with pytest.raises(ValueError):
+         Customer("", "beryl@example.com")
+def test_customer_rejects_invalid_email():
+
+    with pytest.raises(ValueError):
+        Customer("Beryl", "berylexample.com")
