@@ -91,3 +91,87 @@ def save_insurance_data(providers, customers, filename="db.json"):
     }
 
     save_data(data, filename)
+def policy_from_dict(data):
+
+    policy_type = data["policy_type"]
+
+    if policy_type == "Motor":
+        return MotorPolicy(
+            data["name"],
+            data["premium"],
+            data["coverage"],
+            data["vehicle_type"]
+        )
+
+    elif policy_type == "Health":
+        return HealthPolicy(
+            data["name"],
+            data["premium"],
+            data["coverage"],
+            data["hospital_limit"]
+        )
+
+    elif policy_type == "Life":
+        return LifePolicy(
+            data["name"],
+            data["premium"],
+            data["coverage"],
+            data["beneficiary"]
+        )
+
+    elif policy_type == "Home":
+        return HomePolicy(
+            data["name"],
+            data["premium"],
+            data["coverage"],
+            data["property_type"]
+        )
+
+    return InsurancePolicy(
+        data["name"],
+        policy_type,
+        data["premium"],
+        data["coverage"]
+    )
+def load_insurance_data(filename="db.json"):
+
+    data = load_data(filename)
+
+    policies = [
+        policy_from_dict(policy)
+        for policy in data["policies"]
+    ]
+
+    providers = []
+
+    for provider_data in data["providers"]:
+        provider = InsuranceProvider(
+            provider_data["name"],
+            provider_data["contact_email"]
+        )
+
+        for policy_data in provider_data["policies"]:
+            for policy in policies:
+                if policy_to_dict(policy) == policy_data:
+                    provider.add_policy(policy)
+                    break
+
+        providers.append(provider)
+
+    customers = []
+
+    for customer_data in data["customers"]:
+        customer = Customer(
+            customer_data["name"],
+            customer_data["email"]
+        )
+
+        for policy_data in customer_data["selected_policies"]:
+            for policy in policies:
+                if policy_to_dict(policy) == policy_data:
+                    customer.add_policy(policy)
+                    break
+
+        customers.append(customer)
+
+    return providers, customers
