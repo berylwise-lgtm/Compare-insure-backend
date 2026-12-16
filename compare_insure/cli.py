@@ -50,9 +50,66 @@ def main():
             except ValueError as error:
                 print(error)
 
+            else:
+                print("Invalid option. Please try again.")
+                
+
                         
-        else:
-            print("Invalid option. Please try again.")
+        
+        elif choice == "3":
+            print("\nSelect Policy Type:")
+            print("1. Motor")
+            print("2. Health")
+            print("3. Life")
+            print("4. Home")
+
+            policy_choice = input("Choose policy type (1-4): ").strip()
+            name = input("Enter policy name: ")
+            premium = float(input("Enter premium amount: "))
+            coverage = input("Enter coverage details: ")
+            try:
+                if policy_choice == "1":
+                    vehicle_type = input("Enter vehicle type: ")
+                    policy = MotorPolicy(name, premium, coverage, vehicle_type)
+
+                elif policy_choice == "2":
+                    hospital_limit = input("Enter hospital limit: ")
+                    policy = HealthPolicy(name, premium, coverage, hospital_limit)
+
+                elif policy_choice == "3":
+                    beneficiary = input("Enter beneficiary name: ")
+                    policy = LifePolicy(name, premium, coverage, beneficiary)
+
+                elif policy_choice == "4":
+                    property_type = input("Enter property type: ")
+                    policy = HomePolicy(name, premium, coverage, property_type)
+
+                else:
+                    print("Invalid policy type.")
+                    continue
+
+            except (ValueError, TypeError) as error:
+                print(error)
+
+            if not providers:
+                print("Please add an insurance provider first.")
+                continue
+
+            for index, provider in enumerate(providers, start=1):
+                print(f"{index}. {provider.name}")
+
+            provider_choice = int(input("Choose provider number: "))
+
+            if provider_choice < 1 or provider_choice > len(providers):
+                print("Invalid provider selection.")
+                continue
+
+            providers[provider_choice - 1].add_policy(policy)
+            print("Policy added successfully.")
+
+
+
 
 if __name__ == "__main__":
     main()
+
