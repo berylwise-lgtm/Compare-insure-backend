@@ -1,5 +1,17 @@
 {
-    "providers": [],
-    "customers": [],
+    "providers": [
+        {
+            "name": "beryl",
+            "contact_email": "beryl@gmail",
+            "policies": []
+        }
+    ],
+    "customers": [
+        {
+            "name": "beryl",
+            "email": "beryl@",
+            "selected_policies": []
+        }
+    ],
     "policies": []
 }
